@@ -53,10 +53,16 @@ nav a:is([aria-current],:hover){color:var(--iris)}nav a:is([aria-current],:hover
 .belt,.set{width:max-content}.belt{animation:belt 54s linear infinite}.set a{justify-content:center;position:relative;overflow:hidden;width:clamp(134px,11.4vw,205px);height:74px;gap:4px;opacity:.8;transition:opacity .22s}
 .set a:not([href]){cursor:default}
 .set img,.set svg{max-width:78%;height:clamp(40px,3.35vw,62px);object-fit:contain;width:auto}
-.set a:not(:is(:hover,:focus-visible)) :is(svg,img){filter:brightness(0) saturate(100%) invert(17%) sepia(15%) saturate(1400%) hue-rotate(185deg)}
-.set .del{filter:grayscale(1) contrast(1.6)!important;height:58px}.set a:hover .del{filter:none!important}
-.set a:nth-child(7) img{filter:grayscale(1) invert(.94);height:58px}.set a:nth-child(7):hover img{filter:none}
-.set a:nth-child(2) img{height:42px}.set a:nth-child(7):not(:is(:hover,:focus-visible)) img{filter:grayscale(1) invert(.94)}
+.set a:not(:is(:hover,:focus-visible,.fly-on)) :is(svg,img){filter:brightness(0) saturate(100%) invert(17%) sepia(15%) saturate(1400%) hue-rotate(185deg)}
+.set .del,.set .clothing img{height:58px}
+.set a:not(:is(:hover,:focus-visible,.fly-on)) .del{filter:grayscale(1) contrast(1.6)}
+.set .clothing:not(:is(:hover,:focus-visible,.fly-on)) img{filter:grayscale(1) invert(.94)}
+.set .talla img{height:42px}
+.set a:not(.on-dark) :is(img,svg){transition:filter .28s}
+.set .on-dark{border-inline:4px solid transparent;background-clip:padding-box;border-radius:15px}
+.set .on-dark:is(:hover,:focus-visible,.fly-on){background-color:#111a37;color:white;opacity:1}
+.set .talla:is(:hover,:focus-visible,.fly-on){background-color:#7124ee}
+.set a:focus-visible{outline-offset:-4px}
 .bos span,.nile span{font:900 17px/1 Arial;letter-spacing:1px}.bos small{display:block;font:700 11px Arial;letter-spacing:1.5px}.bos img{max-width:33%}.nile svg{max-width:28%}.nile span{font-size:11px}.set a:is(:hover,:focus-visible){opacity:1}
 .logos:has(:focus-visible){overflow:auto}.logos:has(:focus-visible) .belt{animation:none}
 @keyframes belt{to{transform:translateX(-50%)}}

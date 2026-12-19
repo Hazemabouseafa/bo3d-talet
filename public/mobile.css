@@ -26,7 +26,7 @@ h1,.splash h1,.banner h1{font-size:clamp(37px,10.45vw,62px)}
 .clients{flex-direction:column;gap:3px;padding:12px 0 8px}
 .clients>span{font-size:14px}.logos{flex:auto;width:100%}.belt{animation-duration:40s}
 .set a{width:115px;height:64px}.set img,.set svg{height:33px}
-.set a:nth-child(2) img{height:35px}.set a:nth-child(7) img,.set .del{height:44px}
+.set .talla img{height:35px}.set .clothing img,.set .del{height:44px}
 .bos span{font-size:13px}.bos small,.nile span{font-size:10px}
 .catalog{padding:42px 0}.paged{padding:0;height:207svh}.paged .folio{justify-content:flex-start;padding-top:min(6svh,48px)}
 .folioTop{padding-bottom:10px}.folioTop h2{font-size:22px}

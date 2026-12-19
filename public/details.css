@@ -34,7 +34,7 @@ a.fly-start.fly-on .launch-line{opacity:1}
 .logos .set a.fly-on:after{animation:quill .78s cubic-bezier(.24,.62,.36,1) both}
 .logos .set a.fly-on:before{animation:glintLine .78s ease-out both}
 .logos .set a.fly-on{opacity:1}
-.logos .set a.fly-on :is(img,svg){filter:none!important;transition:filter .32s ease .11s}
+.logos .set a.fly-on :is(img,svg){filter:none!important}
 @keyframes quill{0%{opacity:0;transform:translate(-94%,76%) rotate(14deg)}20%{opacity:1}55%{opacity:1;transform:translate(125%,-2%) rotate(3deg)}100%{opacity:0;transform:translate(302%,-64%) rotate(22deg)}}
 @keyframes glintLine{0%{opacity:0;transform:translateX(-110%)}38%{opacity:.96}100%{opacity:0;transform:translateX(165%)}}
 @media(prefers-reduced-motion:reduce){.logos .set a.fly-on:before,.logos .set a.fly-on:after{animation:none}}
