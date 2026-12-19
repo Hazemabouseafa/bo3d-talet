@@ -11,7 +11,6 @@ nav.open a{animation:rise .32s var(--ease) backwards}
 nav a:nth-child(2){animation-delay:40ms}nav a:nth-child(3){animation-delay:80ms}nav a:nth-child(4){animation-delay:120ms}nav a:nth-child(5){animation-delay:160ms}
 nav a:after{right:auto;left:15px;top:32%;bottom:auto}
 .cols{grid-template-columns:1fr 1fr;gap:38px}.social{grid-area:1/2;justify-self:end}
-#careers.applying{grid-template-columns:1fr}
 .banner h1,.splash h1{font-size:5.9vw}.row{gap:15px}.row .cta{font-size:14px;padding-inline:12px}
 }
 @media(max-width:760px){
@@ -60,8 +59,8 @@ h1,.splash h1,.banner h1{font-size:clamp(37px,10.45vw,62px)}
 .banner{padding-block:42px 0;min-height:0}
 .banner .badge{width:min(70vw,34svh);margin-top:38px}
 #careers{padding:42px 0 70px;gap:44px}
-.jobs button>span[dir]{font-size:clamp(16px,4.3vw,22px)}.jobs i{font-size:13px;gap:5px}.jobs .arrow{width:12px}
-.help p{font-size:15px}.jobs button{padding:22px 0}
+.jobs a>span[dir]{font-size:clamp(16px,4.3vw,22px)}.jobs i{font-size:13px;gap:5px}.jobs .arrow{width:12px}
+.jobs a{padding:22px 0}
 .end{padding-block:40px 22px}.cols{gap:27px 14px}
 .brand img{width:115px}.brand p,.col a,.bottom{font-size:13px}.col b{font-size:16px}
 .fb{font-size:14px;gap:9px}.orb{width:40px;height:40px}
@@ -76,3 +75,5 @@ h1,.splash h1,.banner h1{font-size:clamp(37px,10.45vw,62px)}
 
 @media(max-width:760px){.chart .badge{width:34%}.journey article{min-height:35svh}.sky{height:40svh}.chart{width:min(75vw,34svh)}}
 @media(max-height:585px){.sky{height:auto}.journey article{min-height:72svh}}
+
+@media(max-width:520px){.jobs a{flex-direction:column;align-items:flex-start;gap:8px}.jobs a>span[dir]{font-size:20px}.jobs i{font-size:15px}.jobs .perch{left:0;bottom:25%}}

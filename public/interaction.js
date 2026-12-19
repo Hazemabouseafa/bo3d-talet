@@ -7,14 +7,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contain
 ;
 ;(()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
- const targets='a[href$="#start"].cta,.end .fb,.logos .set a,#careers .jobs button'
+ const targets='a[href$="#start"].cta,.end .fb,.logos .set a,#careers .jobs a'
  const trail='<svg class="launch-line" aria-hidden="true" focusable="false">'+('<rect x="2" y="2" rx="10" ry="10" pathLength="100"/>').repeat(3)+'</svg>'
  document.querySelectorAll(targets).forEach(el=>{
   const start=el.matches('a.cta')
   if(start&&!el.textContent.trim().startsWith('ابدأ مشروعك'))return
   if(start){el.classList.add('fly-start');el.insertAdjacentHTML('beforeend',trail)}
   if(el.matches('.fb'))el.querySelector('.orb').insertAdjacentHTML('afterbegin','<i class="plume" aria-hidden="true"></i><i class="plume" aria-hidden="true"></i>')
-  if(el.matches('.jobs button'))el.insertAdjacentHTML('beforeend','<span class="perch" aria-hidden="true"></span>')
+  if(el.matches('.jobs a'))el.insertAdjacentHTML('beforeend','<span class="perch" aria-hidden="true"></span>')
   let hover=false,focus=false,timer=0,rect,frame=0,px=0,py=0
   function clear(){
    clearTimeout(timer);cancelAnimationFrame(frame);frame=0

@@ -49,19 +49,14 @@
 .desk span{display:block;height:6%;width:35%;background:#cfc9ff;border-radius:5px;margin:0 auto 5% 0}
 .desk span:nth-child(2){background:#93e6ef;width:23%}
 #careers{border-top:1px solid var(--rule);margin-inline:var(--edge);padding-block:7vw 9vw;display:grid;gap:7vw;grid-template-columns:1fr}
-#careers.applying{grid-template-columns:1fr 1fr}
-#careers h2,#talent h3{font-size:clamp(30px,3.3vw,57px);margin-bottom:24px}
-.jobs button{width:100%;justify-content:space-between;border-top:1px solid var(--rule);padding:26px 0;position:relative;gap:10px}
-.jobs button:last-child{border-bottom:1px solid var(--rule)}
-.jobs button>span[dir]{font:bold clamp(18px,1.7vw,32px) Arial;direction:ltr;text-align:left}
+#careers h2{font-size:clamp(30px,3.3vw,57px);margin-bottom:24px}
+.jobs a{width:100%;justify-content:space-between;border-top:1px solid var(--rule);padding:26px 0;position:relative;gap:10px}
+.jobs a:last-child{border-bottom:1px solid var(--rule)}
+.jobs a>span[dir]{font:bold clamp(18px,1.7vw,32px) Arial;direction:ltr;text-align:left}
 .jobs i{display:flex;gap:10px;align-items:center;font-style:normal;color:var(--iris);white-space:nowrap}
-.jobs button:is([aria-pressed=true],:hover){color:var(--iris)}
+.jobs a:is(:focus-visible,:hover){color:var(--iris)}
 .jobs .perch{background:center/contain no-repeat var(--perch);position:absolute;left:26%;bottom:80%;height:55px;aspect-ratio:1;opacity:0;transform:translateY(20px);transition:.32s var(--ease)}
 .jobs .fly-on .perch{opacity:1;transform:none}
-.help{margin-top:24px}
-#talent{animation:rise .48s var(--ease);scroll-margin-top:22px;min-width:0}
-#talent h3{margin:0}#chosen{color:var(--iris);text-align:right;font:700 20px Arial}
-#talent label{display:grid;gap:6px;min-width:0}#talent .consent{display:flex;align-items:flex-start;font-size:14px}#talent input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--iris)}
 .end{background:#0b1026;color:#edf2ff;padding:70px var(--edge) 22px}
 .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:4vw}
 .brand img{width:166px}.brand p{font-size:15px;color:#b9c2e0;margin-top:16px}
@@ -76,10 +71,12 @@
 .bottom .arrow{transform:rotate(45deg);margin-inline-start:7px}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.values article,.jobs button,.answers details,.reach,.signoff{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+.values article,.jobs a,.answers details,.reach,.signoff{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
 @keyframes reveal{from{opacity:.14;translate:0 22px}to{opacity:1;translate:none}}
 .desk{animation:desk linear both;animation-timeline:view()}@keyframes desk{to{transform:rotate(3deg) translateY(-16%)}}
 }}
 
 
 .jobs{--perch:url(assets/c75a4384be79943d.webp)}
+
+.apply-note{margin-top:20px;font-size:15px}
