@@ -1,0 +1,40 @@
+@font-face{font-family:Cairo;font-display:swap;src:url(assets/748022f50c427456.woff2);font-weight:200 1000}
+@font-face{font-family:Cairo;font-display:swap;src:url(assets/82c13cbd1352d76e.woff2);font-weight:200 1000;unicode-range:U+0000-00FF}
+.end .fb .orb:before,.end .fb .orb:after{display:none}
+.end .fb{isolation:isolate}
+.end .fb .orb{transition:transform .42s cubic-bezier(.17,.8,.24,1.23),box-shadow .36s}
+.fb .plume{pointer-events:none;position:absolute;width:98%;height:100%;top:-5%;z-index:-1;opacity:0;transform-origin:0 56%;background:center/contain no-repeat url(assets/3b4eece1447b9fd9.svg);left:86%;transform:scale(.08) rotate(57deg);transition:opacity .16s,transform .34s cubic-bezier(.32,0,.22,1)}
+.fb .plume:first-child{left:14%;right:auto;transform-origin:0 56%;transform:scale(-.08,.08) rotate(57deg)}
+.end .fb.fly-on .orb{transform:translate(40px,-3px);background:linear-gradient(145deg,#0ddde9,#286bec 53%,#954bfa);box-shadow:0 0 24px #4165ed94}
+.fb.fly-on .plume{opacity:1;transform:scale(1) rotate(-8deg);transition:opacity .15s,transform .48s cubic-bezier(.14,1.43,.36,1)}
+.fb.fly-on .plume:first-child{transform:scale(-1,1) rotate(-8deg)}
+.end .fb .caption{transition:opacity .18s,transform .22s}
+.end .fb.fly-on .caption{opacity:0;transform:translateX(10px)}
+.end .fb.fly-on .orb svg{transform:rotate(0) scale(1.09)}
+@media(max-width:900px){.end .fb.fly-on .orb{transform:translate(32px,-3px)}}
+@media(max-width:390px){.end .fb .plume{width:84%}.end .fb.fly-on .orb{transform:translate(23px,-3px)}}
+@media(hover:none){.end .fb:not(.fly-on) .orb{transform:none}.end .fb:not(.fly-on) .orb svg{transform:none}}
+a.fly-start{position:relative;isolation:isolate;translate:var(--tx,0px) var(--ty,0px);transition:translate .28s cubic-bezier(.16,.92,.32,1.24),box-shadow .26s,transform .25s,background-color .25s}
+a.fly-start.fly-on{box-shadow:0 6px 22px #5238f347,0 0 12px #10cde74d;translate:var(--tx,0px) var(--ty,0px)}
+a.fly-start .launch-line{width:calc(100% + 4px);height:calc(100% + 4px);position:absolute;inset:-2px;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;opacity:0;transition:opacity .18s;direction:ltr}
+.launch-line rect{width:calc(100% - 4px);height:calc(100% - 4px);stroke-width:2.5px;stroke-dasharray:23 77;stroke:#9673ff;stroke-dashoffset:14}
+.launch-line rect+rect{stroke:#38efff;stroke-dasharray:15 85;stroke-dashoffset:6;filter:drop-shadow(0 0 3px #24cdf9)}
+.launch-line rect:last-child{stroke:white;stroke-width:3;stroke-dasharray:2 98;stroke-dashoffset:-7}
+a.fly-start.fly-on .launch-line{opacity:1}
+.fly-start.fly-on .launch-line rect{animation:shaft 1.22s cubic-bezier(.43,.13,.19,.88) infinite}
+@keyframes shaft{to{stroke-dashoffset:-86}}
+.fly-start.fly-on .launch-line rect:nth-child(2){animation-name:aquaTrail}
+.fly-start.fly-on .launch-line rect:nth-child(3){animation-name:starTrail}
+@keyframes aquaTrail{to{stroke-dashoffset:-94}}
+@keyframes starTrail{to{stroke-dashoffset:-107}}
+@media(prefers-reduced-motion:reduce){.end .fb .plume,.end .fb .orb,.end .fb .caption,a.fly-start,a.fly-start .launch-line{transition:none!important}.fly-start.fly-on .launch-line rect{animation:none!important}a.fly-start{translate:none!important}}.logos .set a{position:relative;overflow:hidden}
+.logos .set a:before,.logos .set a:after{content:"";position:absolute;pointer-events:none;opacity:0;z-index:2}
+.logos .set a:before{left:0;top:0;height:100%;width:70%;background:linear-gradient(112deg,transparent 12%,#7454f632 41%,#4af1ff7d 56%,transparent 65%)}
+.logos .set a:after{width:34%;height:62%;left:0;top:14%;background:center/contain no-repeat url(assets/8b541c441179ee49.svg);filter:drop-shadow(0 2px 3px #1926ad42)}
+.logos .set a.fly-on:after{animation:quill .78s cubic-bezier(.24,.62,.36,1) both}
+.logos .set a.fly-on:before{animation:glintLine .78s ease-out both}
+.logos .set a.fly-on{opacity:1}
+.logos .set a.fly-on :is(img,svg){filter:none!important;transition:filter .32s ease .11s}
+@keyframes quill{0%{opacity:0;transform:translate(-94%,76%) rotate(14deg)}20%{opacity:1}55%{opacity:1;transform:translate(125%,-2%) rotate(3deg)}100%{opacity:0;transform:translate(302%,-64%) rotate(22deg)}}
+@keyframes glintLine{0%{opacity:0;transform:translateX(-110%)}38%{opacity:.96}100%{opacity:0;transform:translateX(165%)}}
+@media(prefers-reduced-motion:reduce){.logos .set a.fly-on:before,.logos .set a.fly-on:after{animation:none}}

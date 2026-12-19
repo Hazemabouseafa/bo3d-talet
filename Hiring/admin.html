@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>طلبات التوظيف | بُعد تالت</title><link rel="stylesheet" href="site.css">
+<style>main{max-width:1120px;margin:auto;padding:5vw}h1{font-size:clamp(30px,5vw,62px)}.bar{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.bar>*{flex:1;min-width:145px}.bar input:not([type=checkbox]){width:auto;min-width:160px}article{padding:24px 0;border-top:1px solid #fff3;overflow-wrap:anywhere}article select{width:auto}article>*{margin:7px 0}article a{color:#72dafd;display:block}article p{white-space:pre-wrap}#msg{color:#61e7ff}</style>
+<header><img src="agency.webp" alt="بُعد تالت"><a href="/">الموقع</a></header><main><div class="label">إدارة الفريق</div><h1>طلبات <em>التوظيف</em></h1><p id="stats"></p>
+<form id="login" hidden><label>مفتاح الإدارة <input type="password" autocomplete="current-password" required id="secret"></label> <button type="submit" class="cta">دخول</button></form><div class="bar"><input type="search" placeholder="بحث بالاسم أو المجال" aria-label="بحث"><select aria-label="الحالة"><option value="">كل الحالات</option></select><select id="job" aria-label="الوظيفة"><option value="">كل الوظائف</option><option>Frontend Developer</option><option>Full-Stack Developer</option></select><button class="cta" id="refresh">تحديث</button></div><output id="msg" role="status"></output><div id="list"></div></main>
+<script>
+let key=location.hash.slice(1)||sessionStorage.getItem('bt')
+if(key){sessionStorage.setItem('bt',key);history.replaceState(null,'','/admin')}
+const q=s=>document.querySelector(s),states=['جديد','قيد المراجعة','مقابلة','مقبول','مؤرشف']
+states.forEach(s=>q('select').add(new Option(s,s)))
+let rows=[]
+async function api(body){
+const r=await fetch('/api/applications',{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},method:body?'PATCH':'GET',body:body&&JSON.stringify(body)})
+if(!r.ok)throw Error();return r.json()
+}
+function render(){
+q('#stats').textContent='كل الطلبات '+rows.length+'   •   طلبات جديدة '+rows.filter(v=>v.status===states[0]).length
+const text=q('input[type=search]').value.trim().toLowerCase(),status=q('select').value,list=q('#list')
+list.replaceChildren()
+for(let r of rows.filter(v=>(!q("#job").value||v.role===q("#job").value)&&(!status||status===v.status)&&[v.name,v.email,v.role].join(' ').toLowerCase().includes(text))){
+const card=document.createElement('article')
+function add(tag,txt){let e=document.createElement(tag);e.textContent=txt;card.append(e);return e}
+add('small',new Date(r.date).toLocaleString('ar-EG')+'  •  '+r.id.slice(0,8));add('h3',r.name);add('b',r.role);add('p',r.email);add('p',r.note)
+let a=add('a','معرض الأعمال أو السيرة الذاتية ↖');a.href=r.link;a.target='_blank';a.rel='noopener noreferrer'
+let select=add('select','');select.ariaLabel='حالة الطلب'
+states.forEach(s=>select.add(new Option(s,s,false,s===r.status)))
+select.onchange=async()=>{select.disabled=true;try{await api({id:r.id,status:select.value});r.status=select.value;render();q('#msg').textContent='تم حفظ الحالة'}catch{select.value=r.status;q('#msg').textContent='تعذّر الحفظ'}select.disabled=false}
+list.append(card)}
+if(!list.children.length)list.textContent=rows.length?'مفيش نتائج مطابقة':'مفيش طلبات لسه. الطلبات الجديدة هتظهر هنا.'
+}
+async function load(){try{rows=await api();q('#login').hidden=true;sessionStorage.setItem('bt',key);q('#msg').textContent='';render()}catch{q('#login').hidden=false;q('#msg').textContent=key?'راجع مفتاح الإدارة واتصالك بالخادم.':''}}
+q("#job").onchange=render;q("#refresh").onclick=load;q('input[type=search]').oninput=render;q('select').onchange=render;q('#login').onsubmit=e=>{e.preventDefault();key=q('#secret').value.trim();q('#secret').value='';load()}
+if(key)load();else q('#login').hidden=false
+setInterval(()=>{if(key&&!document.hidden&&!q('#list').contains(document.activeElement))load()},20000)
+</script></html>

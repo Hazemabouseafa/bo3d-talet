@@ -1,0 +1,10 @@
+**/private/
+private/
+data/
+**/applications.json*
+**/admin.key
+**/Dashboard.html
+.env*
+node_modules/
+*.log
+.git
