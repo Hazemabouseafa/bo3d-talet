@@ -64,3 +64,7 @@ body:has(#viewer[open]){overflow:hidden}
 }
 @media(max-width:365px){.identity{gap:8px}.identity h2{font-size:15px}.identity .mark{width:64px}.visit{font-size:11px}}
 
+
+#nile-trails .desktop{left:3%;top:12%;width:73%}
+#nile-trails .phone{right:3%;width:19%}
+@media(max-width:760px){#nile-trails .desktop{left:2.5%;top:14%;width:72%}#nile-trails .phone{right:2.5%;width:21%}}
