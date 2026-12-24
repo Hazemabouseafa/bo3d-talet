@@ -68,3 +68,7 @@ body:has(#viewer[open]){overflow:hidden}
 #nile-trails .desktop{left:3%;top:12%;width:73%}
 #nile-trails .phone{right:3%;width:19%}
 @media(max-width:760px){#nile-trails .desktop{left:2.5%;top:14%;width:72%}#nile-trails .phone{right:2.5%;width:21%}}
+
+#sulaf .desktop{left:auto;right:6%}
+#sulaf .phone{right:auto;left:6%}
+@media(max-width:760px){#sulaf .desktop{right:4%}#sulaf .phone{left:4%}}
