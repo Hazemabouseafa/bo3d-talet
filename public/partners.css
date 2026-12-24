@@ -1,0 +1,66 @@
+.partners main{margin-inline:var(--edge)}
+.partners-intro{display:flex;align-items:center;justify-content:space-between;min-height:clamp(230px,33svh,430px);padding:22px 0}
+.partners-intro h1{animation:rise .5s var(--ease)}
+.partners-intro p{max-width:34em;margin-top:12px}
+.partners-intro .falcon{width:min(27vw,35svh);margin-inline-end:9vw}
+.client{display:grid;grid-template-columns:1fr 2.25fr;align-items:center;gap:5vw;border-top:1px solid var(--rule);padding-block:clamp(46px,5.4vw,94px)}
+.identity{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(20px,2.2vw,34px)}
+.identity h2{font-size:clamp(26px,2.5vw,48px);text-align:right;line-height:1.22}
+.identity p{margin-top:9px;font-size:clamp(15px,1.15vw,20px)}
+.mark{display:flex;align-items:center;gap:5px;max-width:100%;height:82px}
+.mark:is(.on-dark,.highspeed){justify-content:center;border-radius:13px;width:165px}
+.mark.on-dark{background:#111a37;color:white;padding:12px 16px}
+.mark.talla{background:#7124ee}
+.mark :is(img,svg){max-width:min(100%,175px);max-height:100%;width:auto;height:auto;object-fit:contain}
+.mark.bos img,.mark.nile svg{width:30%}
+.mark.nile svg{height:58px}
+.mark.highspeed{justify-content:start;overflow:hidden}
+.mark.highspeed img{max-height:none;width:130px;margin-left:auto}
+.visit{display:inline-flex;align-items:center;gap:14px;color:var(--iris);border-bottom:2px solid var(--aqua);padding-block:7px;font-weight:800}
+.visit svg{transition:transform .26s}
+.visit:hover svg{transform:translate(-4px,-4px)}
+.stage{position:relative;isolation:isolate;aspect-ratio:1.58;background:var(--wash);border-radius:20px}
+.device{position:absolute;display:block;cursor:zoom-in;overflow:hidden;background:#111626;box-shadow:0 18px 32px -16px #10204363,0 4px 8px #10142b19;transition:translate .45s var(--ease)}
+.device img{display:block;width:100%;height:auto;background:white}
+.desktop{width:78%;top:10%;left:6%;padding:1%;border-radius:1.2vw}
+.desktop img{border-radius:.65vw}
+.phone{width:19%;right:6%;bottom:7%;padding:.6%;border-radius:1.6vw;box-shadow:0 13px 32px -9px #0c153d61,0 0 0 1px #697087}
+.phone img{border-radius:1.28vw}
+@media(hover:hover){.device:hover{translate:0 -7px}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.device,.identity{animation:partner-entry linear both;animation-timeline:view();animation-range:entry 0% entry 68%}
+.phone{animation-name:phone-entry;animation-range:entry 0% entry 85%}
+@keyframes partner-entry{from{opacity:.2;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes phone-entry{from{opacity:.35;transform:translate(10%,15%) rotate(4deg)}to{opacity:1;transform:none}}
+}}
+body:has(#viewer[open]){overflow:hidden}
+#viewer{padding:0;border:0;background:transparent;width:96vw;max-width:1500px;max-height:96dvh;color:white}
+#viewer::backdrop{background:#080e23f5}
+#viewer[open]{animation:rise .3s var(--ease)}
+#viewer img{margin:auto;max-height:calc(94dvh - 72px);max-width:100%;object-fit:contain;border-radius:9px}
+.tools{position:relative;text-align:center;height:66px;display:grid;place-items:center}
+.tools button{font-size:16px;padding:6px 15px;color:#dfe5ff}
+.tools button[aria-pressed=true]{border-bottom:2px solid var(--aqua);color:white}
+.tools .close{position:absolute;left:0;top:8px;font:34px/1 Arial;width:46px;height:46px;padding:0}
+@media(max-width:760px){
+.partners-intro{min-height:0;padding:34px 0 26px}
+.partners-intro h1{font-size:clamp(25px,7.3vw,44px)}
+.partners-intro p{font-size:14px;max-width:23em;margin-top:9px}
+.partners-intro .falcon{width:30vw;flex:none;margin-inline-end:0}
+.client{display:flex;flex-direction:column;align-items:stretch;gap:19px;padding:25px 0 35px}
+.identity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.identity h2{font-size:clamp(16px,4.1vw,24px)}
+.identity p{font-size:12px;margin-top:4px;line-height:1.5}
+.identity .mark{width:clamp(70px,21vw,104px);height:55px;justify-content:center}
+.identity .mark.on-dark{padding:6px;border-radius:8px}
+.mark.bos span,.mark.nile span{font-size:9px;letter-spacing:0}.mark.bos small{font-size:7px;letter-spacing:0}
+.mark.highspeed img{width:81px}
+.visit{font-size:12px;gap:5px;white-space:nowrap}.visit .arrow{width:12px}
+.stage{border-radius:13px;aspect-ratio:1.43}
+.desktop{width:82%;top:11%;left:4%;border-radius:2vw}
+.phone{width:23%;right:4%;padding:.75%;border-radius:3vw}
+.phone img{border-radius:2.5vw}
+}
+@media(max-width:365px){.identity{gap:8px}.identity h2{font-size:15px}.identity .mark{width:64px}.visit{font-size:11px}}
+
