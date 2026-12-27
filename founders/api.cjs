@@ -41,6 +41,7 @@ function setup(){
  const keys=[1,2,3].map(i=>process.env['FOUNDER_'+i])
  if(!keys.some(Boolean))return null
  if(keys.some(k=>!k||k.length<24)||new Set(keys).size!==3)throw Error('Configure three distinct founder secrets (24+ characters)')
+ const names=[1,2,3].map(i=>process.env['FOUNDER_'+i+'_NAME']?.trim()||'مؤسس '+i)
  const origin=new URL(process.env.FOUNDERS_ORIGIN)
  const secure=origin.protocol==='https:'
  if(!secure&&origin.hostname!=='127.0.0.1')throw Error('HTTPS required')
@@ -112,7 +113,7 @@ function setup(){
     next.rev++
     save(next)
    }
-   send(200,{...state,user:session.user})
+   send(200,{...state,names,user:session.user})
   }catch(e){send(e.status||500,{error:e.status?e.message:'تعذّر تنفيذ الطلب. حدّث الصفحة وراجع البيانات.'})}
  }
 }

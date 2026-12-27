@@ -6,6 +6,7 @@ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const cash=n=>'<bdi dir="ltr">'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</bdi> ج.م'
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Africa/Cairo'})
 const opt=(value,label)=>'<option value="'+value+'">'+esc(label)+'</option>'
+const founder=i=>db.names?.[i-1]||'مؤسس '+i
 let db,tab='home',draft
 async function api(body){
  const r=await fetch('/founders/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -21,7 +22,7 @@ function show(data){
  if(db&&data.rev<db.rev)return
  db=data
  login.hidden=true;main.hidden=false
- $('#account').textContent='مؤسس '+db.user
+ $('#account').textContent=founder(db.user)
  const selected=period.value
  const months=[...new Set([today(),...db.entries.map(e=>e.date)].map(s=>s.slice(0,7)))].sort().reverse()
  period.innerHTML=opt('','كل الفترات')+months.map(m=>opt(m,new Date(m+'-01T12:00').toLocaleDateString('ar-EG',{month:'long',year:'numeric'}))).join('')
@@ -59,7 +60,7 @@ function render(){
  function rows(items){
   return items.map(e=>`<div class="row ${e.cancelled?'cancelled':''}">
   <div><b>${e.client?esc(customers.get(e.client).name||customers.get(e.client).phone):'مصروف'}</b> ${esc(e.note)}
-  <small>${e.date} · مؤسس ${e.by}${e.cancelled?' · ألغاه مؤسس '+e.cancelled.by:''}</small></div>
+  <small>${e.date} · ${esc(founder(e.by))}${e.cancelled?' · ألغاه '+esc(founder(e.cancelled.by)):''}</small></div>
   <b class="${e.client?'positive':'negative'}">${e.client?'+':'−'} ${cash(e.amount)}</b>
   ${!e.cancelled?'<button data-void="'+e.id+'">إلغاء الحركة</button>':''}</div>`).join('')||'<p class="empty">مفيش حركات في الفترة دي.</p>'
  }
@@ -76,7 +77,7 @@ function render(){
  const query=$('#search').value.trim().toLowerCase().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
  $('#people').innerHTML=people.filter(c=>(!$('#filter').value||c.stage===$('#filter').value)&&(c.name.toLowerCase().includes(query)||c.phone.includes(query.replace(/[ +()-]/g,'')))).map(c=>`
  <div class="row"><div><b>${esc(c.name||'بدون اسم')}</b> · ${stages[c.stage]}
- <small><bdi>+${c.phone}</bdi> · مؤسس ${c.by}</small>${esc(c.note)}</div>
+ <small><bdi>+${c.phone}</bdi> · ${esc(founder(c.by))}</small>${esc(c.note)}</div>
  <div>مدفوع ${cash(c.paid)}<small>${c.price?'الاتفاق '+cash(c.price)+' · باقي '+cash(Math.max(0,c.price-c.paid)):''}</small></div>
  <a target="_blank" rel="noopener noreferrer" href="https://wa.me/${c.phone}">واتساب ↗</a>
  <button data-edit="${c.id}">تعديل</button><button data-pay="${c.id}">+ دفعة</button></div>`).join('')||'<p class="empty">مفيش عملاء مطابقين.</p>'
