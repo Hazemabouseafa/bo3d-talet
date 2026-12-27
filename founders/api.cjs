@@ -40,11 +40,22 @@ function change(state,b,user){
 function setup(){
  const keys=[1,2,3].map(i=>process.env['FOUNDER_'+i])
  if(!keys.some(Boolean))return null
- if(keys.some(k=>!k||k.length<24)||new Set(keys).size!==3)throw Error('Configure three distinct founder secrets (24+ characters)')
+ function disabled(reason){
+  console.error('[founders] Dashboard disabled: '+reason)
+  return (_req,_res,_url,send)=>send(503,{error:'لوحة المؤسسين غير متاحة مؤقتًا. راجع إعدادات التشغيل.'})
+ }
+ if(keys.some(k=>!k||k.length<24)||new Set(keys).size!==3)return disabled('Configure three distinct founder secrets (24+ characters)')
  const names=[1,2,3].map(i=>process.env['FOUNDER_'+i+'_NAME']?.trim()||'مؤسس '+i)
- const origin=new URL(process.env.FOUNDERS_ORIGIN)
+ // Never derive the trusted login origin from incoming request headers.
+ const explicit=process.env.FOUNDERS_ORIGIN?.trim()
+ const address=explicit||process.env.COOLIFY_URL?.trim()
+ const invalid=()=>disabled('Set FOUNDERS_ORIGIN at runtime to one HTTPS site URL without a path')
+ if(!address||/[,\s\\]/.test(address))return invalid()
+ let origin
+ try{origin=new URL(address)}catch{return invalid()}
+ if(origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash)return invalid()
  const secure=origin.protocol==='https:'
- if(!secure&&origin.hostname!=='127.0.0.1')throw Error('HTTPS required')
+ if(!secure&&!(explicit&&origin.protocol==='http:'&&origin.hostname==='127.0.0.1'&&process.env.NODE_ENV!=='production'))return invalid()
  const cookie=secure?'__Host-founders':'founders'
  const dir=path.resolve('data')
  fs.mkdirSync(dir,{recursive:true,mode:0o700})
