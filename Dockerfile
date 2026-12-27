@@ -1,6 +1,7 @@
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
+ENV DEFAULT_FOUNDERS_ORIGIN=https://bo3dtalet.space
 COPY public/ public/
 COPY server.cjs ./
 COPY founders/ founders/

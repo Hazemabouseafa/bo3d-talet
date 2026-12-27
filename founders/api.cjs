@@ -40,16 +40,20 @@ function change(state,b,user){
 function setup(){
  const keys=[1,2,3].map(i=>process.env['FOUNDER_'+i])
  if(!keys.some(Boolean))return null
- function disabled(reason){
+ function disabled(reason,code){
   console.error('[founders] Dashboard disabled: '+reason)
-  return (_req,_res,_url,send)=>send(503,{error:'لوحة المؤسسين غير متاحة مؤقتًا. راجع إعدادات التشغيل.'})
+  return (_req,_res,_url,send)=>send(503,{error:'لوحة المؤسسين غير متاحة مؤقتًا. راجع إعدادات التشغيل.',code})
  }
- if(keys.some(k=>!k||k.length<24)||new Set(keys).size!==3)return disabled('Configure three distinct founder secrets (24+ characters)')
+ const invalidKeys=keys.flatMap((k,i)=>!k||k.trim().length<24||k.length>256||k!==k.trim()?['FOUNDER_'+(i+1)]:[])
+ if(invalidKeys.length)return disabled('Missing or malformed runtime secrets: '+invalidKeys.join(', '),'CONFIG_KEYS')
+ if(new Set(keys).size!==3)return disabled('Each founder needs a distinct secret','CONFIG_KEYS')
  const names=[1,2,3].map(i=>process.env['FOUNDER_'+i+'_NAME']?.trim()||'مؤسس '+i)
  // Never derive the trusted login origin from incoming request headers.
  const explicit=process.env.FOUNDERS_ORIGIN?.trim()
- const address=explicit||process.env.COOLIFY_URL?.trim()
- const invalid=()=>disabled('Set FOUNDERS_ORIGIN at runtime to one HTTPS site URL without a path')
+ const fallback=process.env.DEFAULT_FOUNDERS_ORIGIN?.trim()
+ let address=explicit||fallback||process.env.COOLIFY_URL?.trim()
+ if(fallback&&[fallback+'/founders',fallback+'/founders/',fallback.replace(/^https:\/\//,'')].includes(explicit))address=fallback
+ const invalid=()=>disabled('Set FOUNDERS_ORIGIN at runtime to one HTTPS site URL without a path','CONFIG_ORIGIN')
  if(!address||/[,\s\\]/.test(address))return invalid()
  let origin
  try{origin=new URL(address)}catch{return invalid()}
