@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المؤسسون | بُعد تالت</title>
+<link rel="stylesheet" href="/founders/style.css"><script defer src="/founders/app.js"></script>
+<body>
+<form id="login" hidden>
+<img src="/assets/c3be6f486b9a791b.svg" alt="بُعد تالت">
+<h1>مساحة المؤسسين</h1>
+<label>مفتاح الدخول<input name="key" type="password" required autocomplete="current-password"></label>
+<button>دخول</button><output></output>
+</form>
+<main hidden>
+<header><img src="/assets/c3be6f486b9a791b.svg" alt="بُعد تالت"><span id="account"></span><button class="plain" id="logout">خروج</button></header>
+<nav><button data-tab="home">نظرة عامة</button><button data-tab="clients">العملاء</button><button data-tab="ledger">الحركات</button></nav>
+<div class="bar"><h1 id="title"></h1><select id="period" aria-label="فترة الحساب"></select></div>
+<div class="actions"><button data-add="client">+ عميل</button><button data-add="payment">+ دفعة</button><button data-add="expense">+ مصروف</button></div>
+<section id="home"></section>
+<section id="clients" hidden>
+<div class="bar"><input type="search" id="search" placeholder="ابحث بالاسم أو الرقم" aria-label="بحث"><select id="filter" aria-label="حالة العميل"><option value="">كل الحالات</option><option value="lead">محتمل</option><option value="offer">عرض سعر</option><option value="won">اشترى</option><option value="lost">لم يتعاقد</option></select></div>
+<div id="people"></div></section>
+<section id="ledger" hidden></section>
+<p id="notice" role="status"></p>
+</main>
+<dialog><form id="edit"><div class="bar"><h2></h2><button type="button" class="plain" id="close" aria-label="إغلاق">×</button></div><div id="fields"></div><output></output><button id="save">حفظ</button></form></dialog>
+</body></html>

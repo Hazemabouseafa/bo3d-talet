@@ -18,12 +18,14 @@ function register(folder,prefix){
 register('./public','/')
 register('./public/assets','/assets/')
 publicFiles.set('/',publicFiles.get('/index.html'))
+const founders=preview?null:require('./founders/api.cjs').setup()
 http.createServer(async(req,res)=>{
 const send=(status,obj)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(obj))}
 try{
 res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY')
 if(preview&&(!req.socket.remoteAddress.startsWith(host.split('.').slice(0,3).join('.')+'.')||req.headers.host!==host+':'+port))return send(403,{})
 const url=new URL(req.url,'http://localhost').pathname,method=req.method
+if(founders&&(url==='/founders'||url.startsWith('/founders/')))return await founders(req,res,url,send)
 if(method==='GET'||method==='HEAD'){
  if(url==='/health')return send(200,{ok:true})
  const entry=publicFiles.get(url)
