@@ -72,3 +72,5 @@ body:has(#viewer[open]){overflow:hidden}
 #sulaf .desktop{left:auto;right:6%}
 #sulaf .phone{right:auto;left:6%}
 @media(max-width:760px){#sulaf .desktop{right:4%}#sulaf .phone{left:4%}}
+
+.mark.foulk img{height:100%}
