@@ -1,16 +1,14 @@
 .founding{margin-inline:var(--edge);padding-block:clamp(52px,6vw,108px);border-top:1px solid var(--rule)}
 .team-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(22px,3vw,46px)}
-.team-head a{color:var(--iris);display:flex;align-items:center;gap:10px}
-.team-head a:hover{text-decoration:underline;text-underline-offset:6px}
 .team-head h2{font-size:clamp(29px,4vw,66px)}
 .team-strip{display:flex;gap:clamp(8px,1vw,19px);align-items:stretch}
 .founder{position:relative;flex:1 1 0;min-width:0;height:clamp(345px,30vw,500px);background:#101011;overflow:hidden;isolation:isolate;border-radius:14px;color:white;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 8px 20px;transition:flex-grow .55s var(--ease),transform .5s var(--ease)}
 .founder img,.founder:before,.founder:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-.founder img{object-fit:cover;object-position:50% 25%;transition:transform .7s var(--ease)}
+.founder img{object-fit:cover;object-position:50% 25%;filter:grayscale(1);transition:transform .7s var(--ease),filter .48s ease}
 .founder:first-child img{object-fit:contain;object-position:center;mask-image:linear-gradient(transparent,#000 29% 76%,transparent)}
 .founder:after,.founder:before{content:"";z-index:-1}
 .founder:after{background:linear-gradient(transparent 48%,#070811b0 76%,#080912 100%)}
-.founder:before{background:linear-gradient(150deg,#12d7ed55,transparent 34%,transparent 54%,#6541fdc9);opacity:0;transition:opacity .45s}
+.founder:before{background:linear-gradient(150deg,#12d7ed44,transparent 23%,transparent 69%,#6541fd99);opacity:0;transition:opacity .45s}
 .signature{display:grid;gap:4px;font-size:clamp(13px,1.12vw,18px);line-height:1.5;white-space:nowrap}
 .signature strong{font-weight:750;font-size:clamp(22px,2vw,36px);line-height:1.25}
 .signature b{color:#90edfb;font-weight:650;letter-spacing:.045em}
@@ -18,31 +16,31 @@
 .founder:is([aria-expanded=true],.hovering){flex-grow:1.24}
 .founder:is([aria-expanded=true],.hovering) .founder-bio{max-height:10em;opacity:1;visibility:visible;padding-top:8px}
 .founder:is([aria-expanded=true],.hovering):after{background:linear-gradient(transparent 31%,#080918dc 72%,#090a15)}
-.founder:is([aria-expanded=true],.hovering):before,.index .founder:hover:before{opacity:1}
-.founder:is([aria-expanded=true],.hovering) img,.index .founder:hover img{transform:scale(1.045)}
-.index .founder{height:clamp(220px,20vw,340px);padding-bottom:14px}
-.index .signature{display:flex;align-items:baseline;gap:9px}
-.index .signature strong{font-size:clamp(18px,1.58vw,27px)}
-.index .founder:first-child img{object-fit:cover;object-position:50% 88%}
-@media(hover:hover){.index .founder:hover{transform:translateY(-7px)}}
+.founder:is([aria-expanded=true],.hovering):before{opacity:1}
+.founder:is([aria-expanded=true],.hovering) img{transform:scale(1.045)}
 @keyframes team-reveal{from{clip-path:inset(0 0 88% round 14px);translate:0 24px}to{clip-path:inset(0 round 14px);translate:0 0}}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
  .founder{animation:team-reveal linear both;animation-timeline:view(block);animation-range:entry calc(var(--n)*3%) entry calc(60% + var(--n)*3%)}
  }}
 @media(max-width:1000px){
- .team-strip{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);margin-inline:calc(-1 * var(--edge));padding:5px var(--edge) 12px;gap:14px;scrollbar-width:thin;scrollbar-color:#bdb6ee transparent}
- .founder,.founder:is([aria-expanded=true],.hovering){flex:0 0 min(70vw,275px);height:min(108vw,425px);scroll-snap-align:start}
- .index .founder{flex-basis:min(41vw,200px);height:min(57vw,265px)}
- .index .signature{display:grid;gap:3px}
- .team-head a{font-size:14px;gap:5px}
+ .team-strip{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--edge));padding:5px max(0px,calc((100vw - var(--card-width))/2)) 12px;gap:14px;scrollbar-width:thin;scrollbar-color:#bdb6ee transparent}
+ .founder,.founder:is([aria-expanded=true],.hovering){flex:0 0 var(--card-width);height:min(108vw,425px);scroll-snap-align:start}
  .team-head h2{font-size:clamp(25px,5vw,40px)}
  .about .founder:after{background:linear-gradient(transparent 38%,#080918df 76%,#090a15)}
  .about .founder-bio{font-size:14px}
  .about .signature:before{content:"+";position:absolute;top:14px;right:14px;width:30px;height:30px;border:1px solid #ffffff91;color:white;background:#08091880;border-radius:50%;font:22px/28px Arial;transition:rotate .25s}
  .about [aria-expanded=true] .signature:before{rotate:45deg}
- .index .founder:first-child img{height:88%;object-position:50% 85%}
 }
 @media(prefers-reduced-motion:reduce){.founder,.founder *,.founder:before,.signature:before{transition:none!important}}
 
-@media(max-width:1000px){.team-strip{position:relative}.founder{scroll-snap-align:center}}
+@media(max-width:1000px){
+ .team-strip{position:relative;--card-width:min(70vw,275px)}
+ .founder{scroll-snap-align:center}
+ .founder.in-center img{filter:grayscale(0)}
+ .founder.in-center:first-child img{filter:sepia(1) saturate(3) hue-rotate(140deg)}
+}
+@media(min-width:1001px){
+ .founder:is(:hover,:focus-visible) img{filter:grayscale(0)}
+ .founder:first-child:is(:hover,:focus-visible) img{filter:sepia(1) saturate(3) hue-rotate(140deg)}
+}
