@@ -2,15 +2,21 @@
  const strip=document.querySelector('.team-strip')
  const cards=[...strip.querySelectorAll('.founder')]
  const compact=matchMedia('(max-width:1000px)')
- let active,frame=0
+ const detail=document.createElement('p')
+ detail.className='team-detail'
+ detail.id='team-detail'
+ detail.setAttribute('aria-live','polite')
+ strip.after(detail)
+ let active,selected,frame=0
  function syncCenter(){
   frame=0
   if(!compact.matches)return
   const mid=window.innerHeight/2
-  let nearest,distance=Infinity
+  let nearest=selected,distance=Infinity
   for(const card of cards){
+   if(selected)break
    const rect=card.getBoundingClientRect()
-   const gap=Math.abs(rect.top+rect.height/2-mid)
+   const gap=Math.hypot(rect.top+rect.height/2-mid,rect.left+rect.width/2-innerWidth/2)
    if(gap<distance){nearest=card;distance=gap}
   }
   if(nearest===active)return
@@ -28,6 +34,7 @@
   }else window.removeEventListener('scroll',schedule)
  })
  function watch(){
+  for(const card of cards)card.setAttribute('aria-controls',compact.matches?detail.id:card.querySelector('.founder-bio').id)
   observer.disconnect()
   window.removeEventListener('scroll',schedule)
   if(compact.matches)observer.observe(strip)
@@ -36,11 +43,14 @@
  compact.addEventListener('change',watch)
  window.addEventListener('resize',schedule)
  function set(active){
+  selected=active
+  detail.textContent=active?active.querySelector('.founder-bio').textContent:''
+  schedule()
   cards.forEach(card=>card.setAttribute('aria-expanded',String(card===active)))
  }
  for(const card of cards){
   card.onclick=()=>{card.classList.remove('hovering');set(card.getAttribute('aria-expanded')==='true'?null:card)}
-  card.onpointerenter=e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches){set(null);card.classList.add('hovering')}}
+  card.onpointerenter=e=>{if(!compact.matches&&e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches){set(null);card.classList.add('hovering')}}
   card.onpointerleave=()=>card.classList.remove('hovering')
  }
  strip.onkeydown=e=>{if(e.key==='Escape'){cards.forEach(c=>c.classList.remove('hovering'));set(null)}}

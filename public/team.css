@@ -23,16 +23,21 @@
  @media(prefers-reduced-motion:no-preference){
  .founder{animation:team-reveal linear both;animation-timeline:view(block);animation-range:entry calc(var(--n)*3%) entry calc(60% + var(--n)*3%)}
  }}
+.team-detail{display:none}
 @media(max-width:1000px){
- .team-strip{flex-direction:column;align-items:center;gap:18px}
- .founder,.founder:is([aria-expanded=true],.hovering){flex:none;width:min(61vw,234px);height:auto;aspect-ratio:2/3;padding-bottom:15px}
- .founder .signature{gap:2px}
- .founder .founder-bio{font-size:13px}
- .founder:is([aria-expanded=true],.hovering):after{background:linear-gradient(transparent 27%,#080918eb 68%,#090a15)}
+ .team-strip{--gap:clamp(6px,2vw,14px);flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:610px;margin:auto}
+ .founder,.founder:is([aria-expanded=true],.hovering){flex:none;width:calc((100% - 2 * var(--gap))/3);height:auto;aspect-ratio: .61;padding:0 2px 8px;border-radius:10px}
+ #team-CEO{order:-2}
+ #team-CTO{order:-1}
+ .founder .signature{gap:0;font-size:0}
+ .signature strong{font-size:clamp(14px,3.8vw,20px)}
+ .signature b{font-size:clamp(11px,3vw,15px)}
+ .about .founder:after,.about .founder[aria-expanded=true]:after{background:linear-gradient(transparent 45%,#080918dc 79%,#090a15)}
+ .founder .founder-bio{display:none}
+ .founder[aria-expanded=true]{outline:2px solid var(--iris);outline-offset:1px}
  .team-head h2{font-size:clamp(25px,5vw,40px)}
- .about .founder:after{background:linear-gradient(transparent 38%,#080918df 76%,#090a15)}
-
- .about .signature:before{content:"+";position:absolute;top:14px;right:14px;width:30px;height:30px;border:1px solid #ffffff91;color:white;background:#08091880;border-radius:50%;font:22px/28px Arial;transition:rotate .25s}
+ .team-detail:not(:empty){display:block;text-align:center;margin:14px auto 0;font-size:15px;max-width:38em}
+ .about .signature:before{content:"+";position:absolute;top:4px;right:4px;width:18px;height:18px;color:white;background:#08091890;border-radius:50%;font:16px/18px Arial;transition:rotate .25s}
  .about [aria-expanded=true] .signature:before{rotate:45deg}
 }
 @media(prefers-reduced-motion:reduce){.founder,.founder *,.founder:before,.signature:before{transition:none!important}}
